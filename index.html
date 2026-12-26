@@ -15,7 +15,7 @@ header{background:#17202b;color:#fff;padding:12px 16px;display:flex;justify-cont
 .role-tag{font-size:12px;color:#fef08a;background:rgba(234,179,8,.18);border:1px solid rgba(250,204,21,.45);border-radius:999px;padding:2px 10px;white-space:nowrap;font-weight:700}
 header h1{margin:0;font:600 24px Georgia,serif}
 html{overflow-x:clip;scrollbar-gutter:stable}
-main{width:100%;max-width:1280px;margin:0 auto;padding:12px;overflow-x:clip}
+main{width:100%;max-width:none;margin:0 auto;padding:12px;overflow-x:clip}
 #app{width:100%;min-width:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px 0;width:100%}
 button,select,input{font:inherit;padding:8px 10px;border:1px solid #b8c0cc;border-radius:6px;background:linear-gradient(180deg,#ffffff 0%,#f1f4f8 100%);color:inherit;max-width:100%;box-shadow:0 2px 5px rgba(23,32,43,.09)}
@@ -63,7 +63,7 @@ small{color:#5d6878}
 .av.v0{background:linear-gradient(180deg,#dc4540 0%,#9e221e 100%);color:#fff;border-color:#9e221e}
 .av{position:relative}.av.yel::after,.av.red::after{content:'';position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;border:1px solid #000;background:#facc15}.av.red::after{background:#e11d48;border-color:#fff}
 .red-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e11d48;border:1px solid #fff;box-shadow:0 0 0 1px #9f1239;vertical-align:middle;margin-right:4px}
-.mx{overflow:auto;max-height:75vh;background:#fff;border:1px solid #d8dde4;border-radius:8px}
+.mx{width:100%;max-width:100%;overflow:auto;max-height:75vh;background:#fff;border:1px solid #d8dde4;border-radius:8px}
 table{border-collapse:separate;border-spacing:0;width:100%}
 th,td{padding:4px 6px;border-bottom:1px solid #d8dde4;border-right:1px solid #d8dde4;white-space:nowrap;text-align:center}
 th{background:#fff;font-size:13px}thead th{position:sticky;top:0;z-index:2;max-width:120px;overflow:hidden;text-overflow:ellipsis}
@@ -71,8 +71,9 @@ th:first-child{position:sticky;left:0;z-index:1}thead th:first-child{z-index:3}
 .mx tbody tr:nth-child(even) th,.mx tbody tr:nth-child(even) td{background:#f6f8fa}
 .dom th,.dom td{background:#e6e9ee!important;border-bottom:1px solid #9aa4b2}
 @media(min-width:768px){
-  .mx{width:100%;max-width:100%;max-height:78vh}
-  .mx th,.mx td{padding:7px 10px}
+  .mx{width:100%;max-width:100%;max-height:78vh;overflow:auto}
+  .mx table{width:max-content;min-width:100%}
+  .mx th,.mx td{padding:7px 8px}
   .mx thead th{max-width:170px;font-size:13px}
   .mx tbody th:first-child{min-width:105px;font-size:13px;text-align:center}
   .mx .av{width:42px;height:36px;font-size:13px}
@@ -124,11 +125,12 @@ body.dark .cred-tag{background:#334155;color:#f8fafc}
 #toast{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:360px;background:#17202b;color:#fff;padding:10px;border-radius:6px;display:none;z-index:30}
 #print{display:none}
 @media print{
-  @page{size:A4 landscape;margin:0}
+  @page{size:A4 portrait;margin:8mm}
   html,body{margin:0!important;padding:0!important;background:#fff!important}
   body>*:not(#print){display:none!important}
   #print{display:block!important;width:100%;margin:0;padding:0}
-  #print img{display:block;width:100%;max-height:100vh;object-fit:contain}
+  #print.print-half img{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;object-position:top center}
+  #print:not(.print-half) img{display:block;width:100%;height:auto;max-height:96vh;object-fit:contain;object-position:top center}
 }
 body.dark{background:#0f141a;color:#e6edf5}
 body.dark header{background:#0b1016;border-bottom:1px solid #243040}
@@ -245,18 +247,18 @@ body.dark .mx-roles thead th.role-col-piano{background:#1e3a5f!important;color:#
 body.dark .mx-roles thead th.role-col-violin{background:#4a1d35!important;color:#fce7f3}
 body.dark .mx-roles thead th.role-col-sax{background:#45320d!important;color:#fef3c7}
 body.dark .mx-roles thead th.role-col-bass{background:#143d26!important;color:#dcfce7}
-body.dark .mx-roles tbody td.role-col-piano{background:#162233}
-body.dark .mx-roles tbody td.role-col-violin{background:#291a24}
-body.dark .mx-roles tbody td.role-col-sax{background:#262013}
-body.dark .mx-roles tbody td.role-col-bass{background:#14261c}
-body.dark .mx-roles tbody tr:nth-child(even) td.role-col-piano{background:#1a293d}
-body.dark .mx-roles tbody tr:nth-child(even) td.role-col-violin{background:#301f2a}
-body.dark .mx-roles tbody tr:nth-child(even) td.role-col-sax{background:#2d2616}
-body.dark .mx-roles tbody tr:nth-child(even) td.role-col-bass{background:#182e22}
-body.dark .mx-roles tbody tr.dom td.role-col-piano{background:#233754!important;border-bottom:1px solid #94a3b8}
-body.dark .mx-roles tbody tr.dom td.role-col-violin{background:#422638!important;border-bottom:1px solid #94a3b8}
-body.dark .mx-roles tbody tr.dom td.role-col-sax{background:#403217!important;border-bottom:1px solid #94a3b8}
-body.dark .mx-roles tbody tr.dom td.role-col-bass{background:#1d3b2b!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody td.role-col-piano{background:#1e3a5f}
+body.dark .mx-roles tbody td.role-col-violin{background:#4a1d35}
+body.dark .mx-roles tbody td.role-col-sax{background:#45320d}
+body.dark .mx-roles tbody td.role-col-bass{background:#143d26}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-piano{background:#23446f}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-violin{background:#56223e}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-sax{background:#523b10}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-bass{background:#19492e}
+body.dark .mx-roles tbody tr.dom td.role-col-piano{background:#2a5285!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-violin{background:#66294a!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-sax{background:#634714!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-bass{background:#1f5a39!important;border-bottom:1px solid #94a3b8}
 
 /* Indicatori copertura disponibilità giornaliera (Disp. Tutti) */
 .day-hdr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}
@@ -278,12 +280,73 @@ body.dark .cov-bar{background:#1a222e;border-color:#334155}
 .cov-pop.no{background:#7f1d1d;color:#fee2e2;border:1px solid #b91c1c}
 .mx td .av-wrap{display:inline-flex;align-items:center;padding:0;border-radius:0;background:transparent}
 .mx td .av-wrap + .av-wrap{margin-left:4px}
-.mx td.cov-miss-m{background:linear-gradient(90deg,#f8d7da 0 50%,transparent 50% 100%)!important}
-.mx td.cov-miss-s{background:linear-gradient(90deg,transparent 0 50%,#f8d7da 50% 100%)!important}
-.mx td.cov-miss-m.cov-miss-s{background:#f8d7da!important}
-body.dark .mx td.cov-miss-m{background:linear-gradient(90deg,#5c1d24 0 50%,transparent 50% 100%)!important}
-body.dark .mx td.cov-miss-s{background:linear-gradient(90deg,transparent 0 50%,#5c1d24 50% 100%)!important}
-body.dark .mx td.cov-miss-m.cov-miss-s{background:#5c1d24!important}
+/* v58: Evidenziazione scoperti al 57% mantenendo il tono del ruolo (inclusa domenica e dark mode) */
+.mx-roles tbody td.role-col-piano.cov-miss-m{background:linear-gradient(90deg,#93c5fd 0 57%,#eff6ff 57% 100%)!important}
+.mx-roles tbody td.role-col-piano.cov-miss-s{background:linear-gradient(90deg,#eff6ff 0 43%,#93c5fd 43% 100%)!important}
+.mx-roles tbody td.role-col-piano.cov-miss-m.cov-miss-s{background:#93c5fd!important}
+
+.mx-roles tbody td.role-col-violin.cov-miss-m{background:linear-gradient(90deg,#f9a8d4 0 57%,#fdf2f8 57% 100%)!important}
+.mx-roles tbody td.role-col-violin.cov-miss-s{background:linear-gradient(90deg,#fdf2f8 0 43%,#f9a8d4 43% 100%)!important}
+.mx-roles tbody td.role-col-violin.cov-miss-m.cov-miss-s{background:#f9a8d4!important}
+
+.mx-roles tbody td.role-col-sax.cov-miss-m{background:linear-gradient(90deg,#fcd34d 0 57%,#fffbeb 57% 100%)!important}
+.mx-roles tbody td.role-col-sax.cov-miss-s{background:linear-gradient(90deg,#fffbeb 0 43%,#fcd34d 43% 100%)!important}
+.mx-roles tbody td.role-col-sax.cov-miss-m.cov-miss-s{background:#fcd34d!important}
+
+.mx-roles tbody td.role-col-bass.cov-miss-m{background:linear-gradient(90deg,#86efac 0 57%,#f0fdf4 57% 100%)!important}
+.mx-roles tbody td.role-col-bass.cov-miss-s{background:linear-gradient(90deg,#f0fdf4 0 43%,#86efac 43% 100%)!important}
+.mx-roles tbody td.role-col-bass.cov-miss-m.cov-miss-s{background:#86efac!important}
+
+/* Domeniche (chiaro): mantiene il tono del ruolo e carica la porzione scoperta al 57% */
+.mx-roles tbody tr.dom td.role-col-piano.cov-miss-m{background:linear-gradient(90deg,#60a5fa 0 57%,#cfe2ff 57% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-piano.cov-miss-s{background:linear-gradient(90deg,#cfe2ff 0 43%,#60a5fa 43% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-piano.cov-miss-m.cov-miss-s{background:#60a5fa!important}
+
+.mx-roles tbody tr.dom td.role-col-violin.cov-miss-m{background:linear-gradient(90deg,#f472b6 0 57%,#f9d5e9 57% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-violin.cov-miss-s{background:linear-gradient(90deg,#f9d5e9 0 43%,#f472b6 43% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-violin.cov-miss-m.cov-miss-s{background:#f472b6!important}
+
+.mx-roles tbody tr.dom td.role-col-sax.cov-miss-m{background:linear-gradient(90deg,#fbbf24 0 57%,#fce8a6 57% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-sax.cov-miss-s{background:linear-gradient(90deg,#fce8a6 0 43%,#fbbf24 43% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-sax.cov-miss-m.cov-miss-s{background:#fbbf24!important}
+
+.mx-roles tbody tr.dom td.role-col-bass.cov-miss-m{background:linear-gradient(90deg,#4ade80 0 57%,#c6f2d3 57% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-bass.cov-miss-s{background:linear-gradient(90deg,#c6f2d3 0 43%,#4ade80 43% 100%)!important}
+.mx-roles tbody tr.dom td.role-col-bass.cov-miss-m.cov-miss-s{background:#4ade80!important}
+
+/* Dark mode: mantiene il tono del ruolo e carica la porzione scoperta al 57% */
+body.dark .mx-roles tbody td.role-col-piano.cov-miss-m{background:linear-gradient(90deg,#1d4ed8 0 57%,#1e3a5f 57% 100%)!important}
+body.dark .mx-roles tbody td.role-col-piano.cov-miss-s{background:linear-gradient(90deg,#1e3a5f 0 43%,#1d4ed8 43% 100%)!important}
+body.dark .mx-roles tbody td.role-col-piano.cov-miss-m.cov-miss-s{background:#1d4ed8!important}
+
+body.dark .mx-roles tbody td.role-col-violin.cov-miss-m{background:linear-gradient(90deg,#be185d 0 57%,#4a1d35 57% 100%)!important}
+body.dark .mx-roles tbody td.role-col-violin.cov-miss-s{background:linear-gradient(90deg,#4a1d35 0 43%,#be185d 43% 100%)!important}
+body.dark .mx-roles tbody td.role-col-violin.cov-miss-m.cov-miss-s{background:#be185d!important}
+
+body.dark .mx-roles tbody td.role-col-sax.cov-miss-m{background:linear-gradient(90deg,#b45309 0 57%,#45320d 57% 100%)!important}
+body.dark .mx-roles tbody td.role-col-sax.cov-miss-s{background:linear-gradient(90deg,#45320d 0 43%,#b45309 43% 100%)!important}
+body.dark .mx-roles tbody td.role-col-sax.cov-miss-m.cov-miss-s{background:#b45309!important}
+
+body.dark .mx-roles tbody td.role-col-bass.cov-miss-m{background:linear-gradient(90deg,#15803d 0 57%,#143d26 57% 100%)!important}
+body.dark .mx-roles tbody td.role-col-bass.cov-miss-s{background:linear-gradient(90deg,#143d26 0 43%,#15803d 43% 100%)!important}
+body.dark .mx-roles tbody td.role-col-bass.cov-miss-m.cov-miss-s{background:#15803d!important}
+
+/* Domeniche (dark mode) */
+body.dark .mx-roles tbody tr.dom td.role-col-piano.cov-miss-m{background:linear-gradient(90deg,#2563eb 0 57%,#2a5285 57% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-piano.cov-miss-s{background:linear-gradient(90deg,#2a5285 0 43%,#2563eb 43% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-piano.cov-miss-m.cov-miss-s{background:#2563eb!important}
+
+body.dark .mx-roles tbody tr.dom td.role-col-violin.cov-miss-m{background:linear-gradient(90deg,#db2777 0 57%,#66294a 57% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-violin.cov-miss-s{background:linear-gradient(90deg,#66294a 0 43%,#db2777 43% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-violin.cov-miss-m.cov-miss-s{background:#db2777!important}
+
+body.dark .mx-roles tbody tr.dom td.role-col-sax.cov-miss-m{background:linear-gradient(90deg,#d97706 0 57%,#634714 57% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-sax.cov-miss-s{background:linear-gradient(90deg,#634714 0 43%,#d97706 43% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-sax.cov-miss-m.cov-miss-s{background:#d97706!important}
+
+body.dark .mx-roles tbody tr.dom td.role-col-bass.cov-miss-m{background:linear-gradient(90deg,#16a34a 0 57%,#1f5a39 57% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-bass.cov-miss-s{background:linear-gradient(90deg,#1f5a39 0 43%,#16a34a 43% 100%)!important}
+body.dark .mx-roles tbody tr.dom td.role-col-bass.cov-miss-m.cov-miss-s{background:#16a34a!important}
 body.dark .cov-sq.active{box-shadow:0 0 0 2px #fff,0 0 0 4px #facc15}
 
 
@@ -324,6 +387,145 @@ body.dark .sum-tbl td.me.no-av{box-shadow:inset 0 0 0 2px #f87171}
   .sum-tbl tbody th.day-col{width:56px;min-width:56px;max-width:60px;padding:6px 5px;font-size:11.5px}
   .sum-tbl td.slot-col{min-width:86px;padding:6px 6px}
 }
+
+/* v59: Riepilogo Generale compatto */
+.sum-wrap.gen-compact{width:100%;max-width:100%;overflow:auto;max-height:78vh}
+.sum-tbl.gen-compact{table-layout:fixed;width:max-content;font-size:15px;line-height:1.2}
+.sum-tbl.gen-compact th,.sum-tbl.gen-compact td{padding:3px 5px}
+.sum-tbl.gen-compact thead tr.cols th{top:27px;color:#dc2626;font-style:italic;font-size:15px}
+.sum-tbl.gen-compact tbody th.day-col,
+.sum-tbl.gen-compact thead tr.cols th:first-child,
+.sum-tbl.gen-compact thead tr.grp th.grp-day{width:64px;min-width:64px;max-width:64px;padding:3px 4px;font-size:15px}
+.sum-tbl.gen-compact td.slot-col,
+.sum-tbl.gen-compact thead tr.cols th:not(:first-child){width:102px;min-width:102px;max-width:102px;font-size:15px}
+body.dark .sum-tbl.gen-compact thead tr.cols th{color:#f87171;font-style:italic}
+
+
+/* v60: Pulsanti schede Gen Admin in vista tec_admin */
+.bar button.gen-tab-btn{
+  background:linear-gradient(180deg,#fee2e2 0%,#fecaca 100%);
+  color:#991b1b;
+  border-color:#f87171;
+  font-weight:700
+}
+.bar button.gen-tab-btn:hover:not(:disabled){
+  background:linear-gradient(180deg,#fecaca 0%,#fca5a5 100%)
+}
+.bar button.gen-tab-btn.on{
+  background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%);
+  color:#fff;
+  border-color:#7f1d1d;
+  box-shadow:0 2px 6px rgba(153,27,27,.35)
+}
+body.dark .bar button.gen-tab-btn{
+  background:linear-gradient(180deg,#451a1f 0%,#331216 100%);
+  color:#fecaca;
+  border-color:#991b1b
+}
+body.dark .bar button.gen-tab-btn:hover:not(:disabled){
+  background:linear-gradient(180deg,#5c1d24 0%,#451a1f 100%)
+}
+body.dark .bar button.gen-tab-btn.on{
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
+  color:#fff;
+  border-color:#fca5a5
+}
+
+
+/* v60: Riepilogo Generale compatto con floor leggibilità e scroll */
+.gen-exp-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+  max-height:76vh;
+  -webkit-overflow-scrolling:touch;
+  border:1px solid #9aa4b2;
+  border-radius:8px;
+  background:#fff
+}
+.gen-exp-tbl{
+  border-collapse:separate;
+  border-spacing:0;
+  width:max-content;
+  min-width:100%;
+  font-size:clamp(14px, 1.05vw, 16px);
+  line-height:1.25
+}
+.gen-exp-tbl th,.gen-exp-tbl td{
+  padding:4px 5px;
+  border-bottom:1px solid #d8dde4;
+  border-right:1px solid #d8dde4;
+  white-space:nowrap;
+  text-align:center
+}
+.gen-exp-tbl thead tr.grp th{
+  position:sticky;
+  top:0;
+  z-index:4;
+  font-size:clamp(13px, 0.95vw, 15px);
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:#fff;
+  padding:5px 6px
+}
+.gen-exp-tbl thead tr.grp th.grp-m{background:#17202b}
+.gen-exp-tbl thead tr.grp th.grp-s{background:#1e3a5f}
+.gen-exp-tbl thead tr.cols th{
+  position:sticky;
+  top:29px;
+  z-index:3;
+  background:#e2e8f0;
+  color:#dc2626;
+  font-style:italic;
+  font-weight:700;
+  font-size:clamp(13.5px, 1vw, 15.5px)
+}
+.gen-exp-tbl th.col-day,.gen-exp-tbl td.col-day{
+  width:56px;
+  min-width:56px;
+  max-width:62px;
+  padding:4px 3px;
+  font-weight:700;
+  background:#f8fafc;
+  color:#111
+}
+.gen-exp-tbl th.col-name,.gen-exp-tbl td.col-name{
+  width:86px;
+  min-width:86px;
+  max-width:96px;
+  padding:4px 4px;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+.gen-exp-tbl tbody tr:nth-child(even) td:not(.col-day){background:#f6f8fa}
+.gen-exp-tbl tbody tr.dom td,.gen-exp-tbl tbody tr.dom th{
+  background:#f6dede;
+  border-bottom:2.5px solid #475569
+}
+.gen-exp-tbl td.div-ms,.gen-exp-tbl th.div-ms{
+  border-left:3px solid #17202b!important
+}
+.gen-exp-tbl td.me{background:#fef08a!important;color:#111!important;font-weight:700}
+.gen-exp-tbl td.no-av{background:#fee2e2!important;color:#991b1b!important;font-weight:700}
+body.dark .gen-exp-wrap{background:#151b24;border-color:#475569}
+body.dark .gen-exp-tbl th,body.dark .gen-exp-tbl td{border-bottom-color:#2b3748;border-right-color:#2b3748}
+body.dark .gen-exp-tbl thead tr.cols th{background:#1e293b;color:#f87171}
+body.dark .gen-exp-tbl th.col-day,.gen-exp-tbl td.col-day{background:#1c2430;color:#f1f5f9}
+body.dark .gen-exp-tbl tbody tr:nth-child(even) td:not(.col-day){background:#1c2532}
+body.dark .gen-exp-tbl tbody tr.dom td,.gen-exp-tbl tbody tr.dom th{
+  background:#3a2329;
+  border-bottom:2.5px solid #94a3b8
+}
+body.dark .gen-exp-tbl td.div-ms,.gen-exp-tbl th.div-ms{border-left:3px solid #94a3b8!important}
+body.dark .gen-exp-tbl td.me{background:#854d0e!important;color:#fef9c3!important}
+body.dark .gen-exp-tbl td.no-av{background:#5c1d24!important;color:#fecaca!important;font-weight:700}
+@media(max-width:700px){
+  .gen-exp-tbl{font-size:14px}
+  .gen-exp-tbl th.col-day,.gen-exp-tbl td.col-day{width:52px;min-width:52px;max-width:56px;padding:4px 2px}
+  .gen-exp-tbl th.col-name,.gen-exp-tbl td.col-name{width:80px;min-width:80px;max-width:88px}
+}
+
 </style>
 </head>
 <body>
@@ -336,7 +538,7 @@ body.dark .sum-tbl td.me.no-av{box-shadow:inset 0 0 0 2px #f87171}
     <span id="roleBadge" class="role-tag" style="display:none"></span>
     <button type="button" id="acctBtn" class="theme-btn" data-a="togglePwModal" style="display:none" title="Modifica la tua password">🔑 Password</button>
     <button type="button" id="themeBtn" class="theme-btn" data-a="theme" aria-pressed="false" title="Cambia tema chiaro/scuro">🌙 Scuro</button>
-    <span class="ver-tag" title="Versione file">v54</span>
+    <span class="ver-tag" title="Versione file">v62</span>
   </div>
 </header>
 <main id="app"></main>
@@ -1468,31 +1670,76 @@ function drawPiano(opts={}){
   return c.toDataURL('image/jpeg',.92);
 }
 
+
+function renderGeneralExpTable(partValue='0'){
+  const D=days().filter(x=>partValue=='0'||(partValue=='1'?x.d<16:x.d>15));
+  const M=musicians('all');
+  const giorniShort=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+  const nameOf=id=>id?(M.find(p=>p.id==id)?.n||''):'';
+  const head=`<thead>
+    <tr class="grp">
+      <th class="grp-m" colspan="4">Matinée</th>
+      <th class="grp-s div-ms" colspan="5">Pom./Sera</th>
+    </tr>
+    <tr class="cols">
+      <th class="col-day">Giorno</th>
+      <th class="col-name">Solista</th>
+      <th class="col-name">Piano</th>
+      <th class="col-name">C. basso</th>
+      <th class="col-day div-ms">Giorno</th>
+      <th class="col-name">Violino</th>
+      <th class="col-name">Sax</th>
+      <th class="col-name">Piano</th>
+      <th class="col-name">C. basso</th>
+    </tr>
+  </thead>`;
+  const body=D.map(x=>{
+    const dayTxt=`${giorniShort[x.w]} ${x.d}`;
+    const cell=(s,slot,extraCls='')=>{
+      const id=assignedGen(x.d,s,slot);
+      const nm=nameOf(id);
+      const noAv=!!(id&&av(id,x.d,s).v==='0');
+      const cls=['col-name',extraCls,noAv?'no-av':''].filter(Boolean).join(' ');
+      return`<td class="${cls}" title="${esc(nm)}${noAv?' · Disponibilità revocata':''}">${esc(nm)}</td>`;
+    };
+    return`<tr class="${x.w===0?'dom':''}">
+      <th class="col-day">${dayTxt}</th>
+      ${cell('M','sol')}${cell('M','piano')}${cell('M','cb')}
+      <th class="col-day div-ms">${dayTxt}</th>
+      ${cell('S','vln')}${cell('S','sax')}${cell('S','piano')}${cell('S','cb')}
+    </tr>`;
+  }).join('');
+  return`<div class="gen-exp-wrap"><table class="gen-exp-tbl">${head}<tbody>${body}</tbody></table></div>`;
+}
+
 function drawGeneral(opts={}){
   const partValue=opts.partValue??part,highlightId=opts.highlightId||'',publishedOnly=!!opts.publishedOnly;
   const D=days().filter(x=>partValue=='0'||(partValue=='1'?x.d<16:x.d>15)),M=musicians('all');
   const [y,m]=month.split('-'),mese=new Date(+y,+m-1,1).toLocaleDateString('it-IT',{month:'long'}).toUpperCase();
   const giorniShort=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
-  const c=document.createElement('canvas');c.width=1754;
-  const marginX=24,topY=24,bottomY=24,superH=44,headH=48,rowH=42;
+  // Colonne compatte: Giorno stretto (74px), nomi compatti (122px) -> larghezza totale contenuta (~1060px)
+  const colW=[74,122,122,122,74,122,122,122,122];
+  const W=colW.reduce((a,b)=>a+b,0);
+  const marginX=18,topY=18,bottomY=18,superH=40,headH=42,rowH=38;
+  const c=document.createElement('canvas');
+  c.width=W+marginX*2;
   c.height=topY+superH+headH+Math.max(D.length,1)*rowH+bottomY;
-  const g=c.getContext('2d'),W=c.width-marginX*2;
-  // 9 colonne: Giorno | Solista | Piano | C. basso || Giorno | Violino | Sax | Piano | C. basso
-  const weights=[0.11,0.115,0.115,0.115,0.11,0.108,0.108,0.108,0.111];
-  const colW=weights.map(w=>w*W);
+  const g=c.getContext('2d');
   const colX=[marginX];for(let i=0;i<colW.length-1;i++)colX.push(colX[i]+colW[i]);
   const headers=['Giorno','Solista','Piano','C. basso','Giorno','Violino','Sax','Piano','C. basso'];
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.textAlign='center';g.textBaseline='middle';
-  // Super header
-  g.fillStyle='#17202b';g.fillRect(colX[0],topY,colW[0]+colW[1]+colW[2]+colW[3],superH);
-  g.fillStyle='#1e3a5f';g.fillRect(colX[4],topY,colW[4]+colW[5]+colW[6]+colW[7]+colW[8],superH);
-  g.fillStyle='#fff';g.font='700 22px system-ui,sans-serif';
-  g.fillText(`${mese} ${y} — MATINÉE`,colX[0]+(colW[0]+colW[1]+colW[2]+colW[3])/2,topY+superH/2);
-  g.fillText(`${mese} ${y} — POMERIGGIO / SERA`,colX[4]+(colW[4]+colW[5]+colW[6]+colW[7]+colW[8])/2,topY+superH/2);
-  // Column headers
+  // Super header: sfondo blu non troppo saturo, senza righette interne
+  const leftW=colW[0]+colW[1]+colW[2]+colW[3];
+  const rightW=colW[4]+colW[5]+colW[6]+colW[7]+colW[8];
+  g.fillStyle='#3b6998';g.fillRect(colX[0],topY,leftW,superH);
+  g.fillStyle='#4a7bb0';g.fillRect(colX[4],topY,rightW,superH);
+  g.fillStyle='#fff';g.font='italic 700 20px system-ui,sans-serif';
+  g.fillText(`${mese} ${y} — MATINÉE`,colX[0]+leftW/2,topY+superH/2,leftW-12);
+  g.fillText(`${mese} ${y} — POM./SERA`,colX[4]+rightW/2,topY+superH/2,rightW-12);
+  // Column headers (rosso italic)
   g.fillStyle='#e2e8f0';g.fillRect(marginX,topY+superH,W,headH);
-  g.fillStyle='#111';g.font='700 20px system-ui,sans-serif';
-  headers.forEach((txt,i)=>g.fillText(txt,colX[i]+colW[i]/2,topY+superH+headH/2,colW[i]-8));
+  g.fillStyle='#dc2626';g.font='italic 700 19px system-ui,sans-serif';
+  headers.forEach((txt,i)=>g.fillText(txt,colX[i]+colW[i]/2,topY+superH+headH/2,colW[i]-6));
   D.forEach((x,i)=>{
     const y0=topY+superH+headH+i*rowH;
     g.fillStyle=x.w===0?'#f6dede':(i%2?'#f1f5f9':'#fff');g.fillRect(marginX,y0,W,rowH);
@@ -1501,7 +1748,7 @@ function drawGeneral(opts={}){
       dayTxt,
       publishedOnly&&!canSeeHalf(halfOfDay(x.d))?'':(M.find(p=>p.id==assignedGen(x.d,'M','sol'))?.n||''),
       publishedOnly&&!canSeeHalf(halfOfDay(x.d))?'':(M.find(p=>p.id==assignedGen(x.d,'M','piano'))?.n||''),
-      publishedOnly&&!canSeeHalf(halfOfDay(x.d,'M','cb'))?'':(M.find(p=>p.id==assignedGen(x.d,'M','cb'))?.n||''),
+      publishedOnly&&!canSeeHalf(halfOfDay(x.d))?'':(M.find(p=>p.id==assignedGen(x.d,'M','cb'))?.n||''),
       dayTxt,
       publishedOnly&&!canSeeHalf(halfOfDay(x.d))?'':(M.find(p=>p.id==assignedGen(x.d,'S','vln'))?.n||''),
       publishedOnly&&!canSeeHalf(halfOfDay(x.d))?'':(M.find(p=>p.id==assignedGen(x.d,'S','sax'))?.n||''),
@@ -1513,18 +1760,22 @@ function drawGeneral(opts={}){
       '',assignedGen(x.d,'S','vln'),assignedGen(x.d,'S','sax'),assignedGen(x.d,'S','piano'),assignedGen(x.d,'S','cb')
     ];
     vals.forEach((v,j)=>{
-      if(highlightId&&ids[j]===highlightId){g.fillStyle='#fef08a';g.fillRect(colX[j]+6,y0+5,colW[j]-12,rowH-10);}
-      g.fillStyle='#111';g.font=(j===0||j===4)?'700 18px system-ui,sans-serif':'600 19px system-ui,sans-serif';
-      g.fillText(v,colX[j]+colW[j]/2,y0+rowH/2,colW[j]-10);
+      if(highlightId&&ids[j]===highlightId){g.fillStyle='#fef08a';g.fillRect(colX[j]+3,y0+4,colW[j]-6,rowH-8);}
+      g.fillStyle='#111';
+      g.font=(j===0||j===4)?'700 18px system-ui,sans-serif':'600 20px system-ui,sans-serif';
+      g.fillText(v,colX[j]+colW[j]/2,y0+rowH/2,colW[j]-8);
     });
     g.strokeStyle=x.w===1?'#111':'#cbd5e1';g.lineWidth=x.w===1?2:1;
     g.beginPath();g.moveTo(marginX,y0);g.lineTo(marginX+W,y0);g.stroke();
   });
-  // Vertical lines (bold divider between Matinée & Pom./Sera)
+  // Vertical lines: partono da topY+superH così la fascia mese resta pulita senza righette
   for(let k=1;k<colX.length;k++){
-    g.strokeStyle=k===4?'#111':'#94a3b8';g.lineWidth=k===4?3.5:1;
-    g.beginPath();g.moveTo(colX[k],topY);g.lineTo(colX[k],c.height-bottomY);g.stroke();
+    g.strokeStyle=k===4?'#111':'#94a3b8';g.lineWidth=k===4?1.8:1;
+    g.beginPath();g.moveTo(colX[k],topY+superH);g.lineTo(colX[k],c.height-bottomY);g.stroke();
   }
+  // Separatore netto tra fascia mese e intestazioni colonne
+  g.strokeStyle='#111';g.lineWidth=1.5;
+  g.beginPath();g.moveTo(marginX,topY+superH);g.lineTo(marginX+W,topY+superH);g.stroke();
   g.strokeStyle='#111';g.lineWidth=2.5;g.strokeRect(marginX,topY,W,c.height-topY-bottomY);
   return c.toDataURL('image/jpeg',.92);
 }
@@ -1590,7 +1841,7 @@ function render(){
     ?{disp:'Disp. Piano',turni:'Turni Piano',gen_turni:'Vista Admin Gen',exp:'Riepilogo Piano',gen_exp:'Riepilogo Generale',vista:'Vista Musicista',pian:'Organico & Utenti',log:'Storico'}
     :{disp:'Disp. Tutti',gen_turni:'Compilazione Generale',gen_exp:'Riepilogo Generale',exp:'Riepilogo Piano',vista:'Vista Musicista',log:'Storico'};
   if(!tabs[tab])tab=Object.keys(tabs)[0];
-  let h=`<div class="bar">${Object.entries(tabs).map(([k,v])=>`<button data-a="tab" data-v="${k}" class="${tab==k?'on':''}">${v}</button>`).join('')}<button data-a="out">Esci</button></div>${tab==='vista'?'':`<div class="bar">${nav}</div>`}`;
+  let h=`<div class="bar">${Object.entries(tabs).map(([k,v])=>{const isGenTab=isTec&&(k==='gen_turni'||k==='gen_exp');const cls=[tab==k?'on':'',isGenTab?'gen-tab-btn':''].filter(Boolean).join(' ');return`<button data-a="tab" data-v="${k}" class="${cls}">${v}</button>`}).join('')}<button data-a="out">Esci</button></div>${tab==='vista'?'':`<div class="bar">${nav}</div>`}`;
 
   if(tab==='disp'){
     if(authRole==='gen_admin'||authRole==='admin_gen'){
@@ -1627,7 +1878,7 @@ function render(){
     h+=`<div class="box"><div class="bar"><select id="part">${[['0','Mese intero'],['1','1–15'],['2','16–fine']].map(([v,t])=>`<option value="${v}" ${v==part?'selected':''}>${t}</option>`).join('')}</select><button data-a="jpgPiano">Scarica JPG</button><button data-a="pdfPiano">Stampa / PDF</button></div><img alt="Riepilogo Piano" style="display:block;width:100%;max-width:720px;border:1px solid #111" src="${drawPiano({partValue:part})}"></div>`;
   }
   if(tab==='gen_exp'){
-    h+=`<div class="box"><div class="bar"><select id="part">${[['0','Mese intero'],['1','1–15'],['2','16–fine']].map(([v,t])=>`<option value="${v}" ${v==part?'selected':''}>${t}</option>`).join('')}</select><button data-a="jpgGen" class="on">Scarica JPG Generale</button><button data-a="pdfGen">Stampa / PDF (A4 orizzontale)</button></div><div style="overflow:auto"><img alt="Riepilogo Generale" style="display:block;width:100%;min-width:900px;border:1px solid #111" src="${drawGeneral({partValue:part})}"></div></div>`;
+    h+=`<div class="box"><div class="bar"><select id="part">${[['0','Mese intero'],['1','1–15'],['2','16–fine']].map(([v,t])=>`<option value="${v}" ${v==part?'selected':''}>${t}</option>`).join('')}</select><button data-a="jpgGen" class="on">Scarica JPG Generale</button><button data-a="pdfGen">Stampa / PDF</button></div>${renderGeneralExpTable(part)}</div>`;
   }
   if(tab==='vista'){
     const M=musicians('all');
@@ -1904,12 +2155,12 @@ const actions={
   del:id=>ask('Rimuovere questo musicista?',()=>{put('p:'+id,{x:1,n:''});render()}),
   copy:id=>{const baseUrl=APP_URL||location.href.split(/[?#]/)[0];navigator.clipboard.writeText(`${baseUrl}?musician=${id}`).then(()=>toast('Link copiato'))},
   jpgPiano:()=>{const a=document.createElement('a');a.href=drawPiano({partValue:part});a.download=`turni-piano-${month}-${part}.jpg`;a.click()},
-  pdfPiano:()=>{$('#print').innerHTML=`<img src="${drawPiano({partValue:part})}">`;$('#print img').decode().then(()=>print())},
+  pdfPiano:()=>{const p=$('#print');p.classList.remove('print-half');p.innerHTML=`<img src="${drawPiano({partValue:part})}">`;$('#print img').decode().then(()=>print())},
   jpgGen:()=>{const a=document.createElement('a');a.href=drawGeneral({partValue:part});a.download=`turni-generale-${month}-${part}.jpg`;a.click()},
-  pdfGen:()=>{$('#print').innerHTML=`<img src="${drawGeneral({partValue:part})}">`;$('#print img').decode().then(()=>print())}
+  pdfGen:()=>{const p=$('#print');p.classList.toggle('print-half',part!=='0');p.innerHTML=`<img src="${drawGeneral({partValue:part})}">`;$('#print img').decode().then(()=>{print();p.classList.remove('print-half')})}
 };
 function shift(n){const[y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n));month=d.toISOString().slice(0,7);pPart='auto';genDay=1;covHighlight=null;covMarkedSlots.clear();render()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(covHighlight){covHighlight=null;render()}return}const a=b.dataset.a;if(a!=='covInfo'&&a!=='cy'&&covHighlight){covHighlight=null}actions[a](b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(covHighlight){covHighlight=null;render()}return}const a=b.dataset.a;let cleared=false;if(a!=='covInfo'&&covHighlight){covHighlight=null;cleared=true}actions[a](b.dataset.v);if(cleared&&a==='cy')render()});
 document.addEventListener('change',e=>{
   const t=e.target;t.blur();
   if(t.id==='month'&&t.value){month=t.value;pPart='auto'}
