@@ -302,7 +302,7 @@ body.dark .sum-tbl td.me.no-av{box-shadow:inset 0 0 0 2px #f87171}
     <span id="roleBadge" class="role-tag" style="display:none"></span>
     <button type="button" id="acctBtn" class="theme-btn" data-a="togglePwModal" style="display:none" title="Modifica la tua password">🔑 Password</button>
     <button type="button" id="themeBtn" class="theme-btn" data-a="theme" aria-pressed="false" title="Cambia tema chiaro/scuro">🌙 Scuro</button>
-    <span class="ver-tag" title="Versione file">v52</span>
+    <span class="ver-tag" title="Versione file">v53</span>
   </div>
 </header>
 <main id="app"></main>
@@ -1233,7 +1233,7 @@ function slotRowHtml(d,s,slot,title,filterFn,locked=false,tot={}){
 }
 
 function renderGeneralCompiler(){
-  const isGen=authRole==='admin_gen';
+  const isGen=(authRole==='gen_admin'||authRole==='admin_gen');
   const D=days();
   if(!D.some(x=>x.d===genDay))genDay=D[0]?.d||1;
   const ovList=activeOverridesForMonth();
@@ -1542,7 +1542,7 @@ function render(){
   let h=`<div class="bar">${Object.entries(tabs).map(([k,v])=>`<button data-a="tab" data-v="${k}" class="${tab==k?'on':''}">${v}</button>`).join('')}<button data-a="out">Esci</button></div>${tab==='vista'?'':`<div class="bar">${nav}</div>`}`;
 
   if(tab==='disp'){
-    if(authRole==='admin_gen'){
+    if(authRole==='gen_admin'||authRole==='admin_gen'){
       h+=`<div class="bar">Filtro strumento: <select id="roleFilter">${[['all','Tutti'],['piano','Piano'],['soloist','Solisti (Vln/Sax)'],['violin','Violino'],['sax','Sax'],['bass','C. basso']].map(([v,t])=>`<option value="${v}" ${v===roleFilter?'selected':''}>${t}</option>`).join('')}</select></div>`;
       const M=musicians(roleFilter);
       h+=M.length?matrix(M,{showCoverage:true}):'<div class="box">Nessun musicista per questo filtro.</div>';
@@ -1806,7 +1806,7 @@ const actions={
     if(slot==='piano'){
       const prevP=assigned(+d,s),next=prevP===p?'':p;
       put(sk(d,s),{p:next});
-      if(authRole==='admin_gen'&&prevP!==next){
+      if((authRole==='gen_admin'||authRole==='admin_gen')&&prevP!==next){
         put(ovk(d,s),{active:true,byAdminGen:true,at:new Date().toISOString(),prevPiano:prevP,newPiano:next});
         put(`l:${Date.now()}:ov:${d}${s}`,{m:`${new Date().toLocaleString('it-IT')}: admin_gen, OVERRIDE Piano ${d}/${month} ${s==='M'?'Matinée':'Pom./Sera'}`});
         toast('Override registrato (pallino rosso per Admin Pianisti)');
@@ -1874,7 +1874,7 @@ document.addEventListener('change',e=>{
     if(slot==='piano'){
       const prevP=assigned(+d,s);
       put(sk(d,s),{p:t.value});
-      if(authRole==='admin_gen'&&prevP!==t.value){
+      if((authRole==='gen_admin'||authRole==='admin_gen')&&prevP!==t.value){
         put(ovk(d,s),{active:true,byAdminGen:true,at:new Date().toISOString(),prevPiano:prevP,newPiano:t.value});
         put(`l:${Date.now()}:ov:${d}${s}`,{m:`${new Date().toLocaleString('it-IT')}: admin_gen, OVERRIDE Piano ${d}/${month} ${s==='M'?'Matinée':'Pom./Sera'}`});
         toast('Override registrato (pallino rosso per Admin Pianisti)');
