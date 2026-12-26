@@ -224,6 +224,40 @@ body.dark .gen-role-row.overridden{background:#3b1116;border-color:#f87171}
 }
 
 
+/* v54: Dominante colorata leggera per ruoli in Disp. Tutti */
+.mx-roles thead th.role-col-piano{background:#dbeafe!important;color:#1e3a8a}
+.mx-roles thead th.role-col-violin{background:#fce7f3!important;color:#831843}
+.mx-roles thead th.role-col-sax{background:#fef3c7!important;color:#78350f}
+.mx-roles thead th.role-col-bass{background:#dcfce7!important;color:#14532d}
+.mx-roles tbody td.role-col-piano{background:#eff6ff}
+.mx-roles tbody td.role-col-violin{background:#fdf2f8}
+.mx-roles tbody td.role-col-sax{background:#fffbeb}
+.mx-roles tbody td.role-col-bass{background:#f0fdf4}
+.mx-roles tbody tr:nth-child(even) td.role-col-piano{background:#e6f0fe}
+.mx-roles tbody tr:nth-child(even) td.role-col-violin{background:#fbe8f3}
+.mx-roles tbody tr:nth-child(even) td.role-col-sax{background:#fef6d8}
+.mx-roles tbody tr:nth-child(even) td.role-col-bass{background:#e3fbe9}
+.mx-roles tbody tr.dom td.role-col-piano{background:#cfe2ff!important;border-bottom:1px solid #64748b}
+.mx-roles tbody tr.dom td.role-col-violin{background:#f9d5e9!important;border-bottom:1px solid #64748b}
+.mx-roles tbody tr.dom td.role-col-sax{background:#fce8a6!important;border-bottom:1px solid #64748b}
+.mx-roles tbody tr.dom td.role-col-bass{background:#c6f2d3!important;border-bottom:1px solid #64748b}
+body.dark .mx-roles thead th.role-col-piano{background:#1e3a5f!important;color:#dbeafe}
+body.dark .mx-roles thead th.role-col-violin{background:#4a1d35!important;color:#fce7f3}
+body.dark .mx-roles thead th.role-col-sax{background:#45320d!important;color:#fef3c7}
+body.dark .mx-roles thead th.role-col-bass{background:#143d26!important;color:#dcfce7}
+body.dark .mx-roles tbody td.role-col-piano{background:#162233}
+body.dark .mx-roles tbody td.role-col-violin{background:#291a24}
+body.dark .mx-roles tbody td.role-col-sax{background:#262013}
+body.dark .mx-roles tbody td.role-col-bass{background:#14261c}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-piano{background:#1a293d}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-violin{background:#301f2a}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-sax{background:#2d2616}
+body.dark .mx-roles tbody tr:nth-child(even) td.role-col-bass{background:#182e22}
+body.dark .mx-roles tbody tr.dom td.role-col-piano{background:#233754!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-violin{background:#422638!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-sax{background:#403217!important;border-bottom:1px solid #94a3b8}
+body.dark .mx-roles tbody tr.dom td.role-col-bass{background:#1d3b2b!important;border-bottom:1px solid #94a3b8}
+
 /* Indicatori copertura disponibilità giornaliera (Disp. Tutti) */
 .day-hdr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%}
 .cov-pair{display:inline-flex;align-items:center;gap:3px}
@@ -302,7 +336,7 @@ body.dark .sum-tbl td.me.no-av{box-shadow:inset 0 0 0 2px #f87171}
     <span id="roleBadge" class="role-tag" style="display:none"></span>
     <button type="button" id="acctBtn" class="theme-btn" data-a="togglePwModal" style="display:none" title="Modifica la tua password">🔑 Password</button>
     <button type="button" id="themeBtn" class="theme-btn" data-a="theme" aria-pressed="false" title="Cambia tema chiaro/scuro">🌙 Scuro</button>
-    <span class="ver-tag" title="Versione file">v53</span>
+    <span class="ver-tag" title="Versione file">v54</span>
   </div>
 </header>
 <main id="app"></main>
@@ -1159,7 +1193,7 @@ function matrix(M,opts={}){
       <span style="margin-left:auto"><strong>${issues.length===0?'Tutti i giorni coperti':issues.length+' giorni con scoperture'}</strong></span>
     </div>`;
   }
-  return covSummary+`<div class="mx"><table><thead><tr><th>Giorno</th>${M.map(p=>`<th>${esc(p.n)}<br><span class="role-chip ${p.role}">${ROLES[p.role].short}</span></th>`).join('')}</tr></thead><tbody>${D.map(x=>{
+  return covSummary+`<div class="mx${showCov?' mx-roles':''}"><table><thead><tr><th>Giorno</th>${M.map(p=>`<th class="${showCov?'role-col-'+p.role:''}">${esc(p.n)}<br><span class="role-chip ${p.role}">${ROLES[p.role].short}</span></th>`).join('')}</tr></thead><tbody>${D.map(x=>{
     let thHtml=dname(x);
     let hlM=false,hlS=false,c=null,showMissM=false,showMissS=false;
     if(showCov){
@@ -1192,7 +1226,7 @@ function matrix(M,opts={}){
     return`<tr class="${x.w===0?'dom':''}"><th>${thHtml}</th>${M.map(p=>{
       const missM=roleMissesSlot(p,'M');
       const missS=roleMissesSlot(p,'S');
-      const tdCls=(missM?'cov-miss-m ':'')+(missS?'cov-miss-s':'');
+      const tdCls=(showCov?'role-col-'+p.role+' ':'')+(missM?'cov-miss-m ':'')+(missS?'cov-miss-s':'');
       return`<td class="${tdCls.trim()}"><span class="av-wrap" data-slot="M">${btn(p.id,x.d,'M',p.n)}</span><span class="av-wrap" data-slot="S">${btn(p.id,x.d,'S',p.n)}</span></td>`;
     }).join('')}</tr>`;
   }).join('')}</tbody></table></div>`;
@@ -1495,7 +1529,24 @@ function drawGeneral(opts={}){
   return c.toDataURL('image/jpeg',.92);
 }
 
+function updatePageTitle(){
+  let lbl='';
+  if(token){
+    const me=musicians('all').find(p=>p.id==token);
+    lbl=me?(me.fullName||me.n):'Musicista';
+  }else if(authRole==='musician'){
+    const mid=sessionMusicianId||sessionAccountId;
+    const me=musicians('all').find(p=>p.id==mid);
+    lbl=me?(me.fullName||me.n):(sessionUsername||'Musicista');
+  }else if(authRole==='tec_admin'||authRole==='admin_piano'){
+    lbl='Tec Admin';
+  }else if(authRole==='gen_admin'||authRole==='admin_gen'){
+    lbl='Gen Admin';
+  }
+  document.title=lbl?`Turni ${lbl}`:'Turni Musicisti';
+}
 function render(){
+  updatePageTitle();
   const app=$('#app');
   const rb=$('#roleBadge');
   if(!loaded){app.innerHTML='<div class="box">Caricamento in corso…</div>';return}
