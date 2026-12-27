@@ -207,6 +207,15 @@ body.dark .notify-msg{background:#0d1218;border-color:#2a3748;color:#e2e8f0}
 .toggle-override.active{background:#fef2f2;border-color:#ef4444;color:#991b1b}
 body.dark .toggle-override{background:#1e293b;border-color:#475569;color:#e2e8f0}
 body.dark .toggle-override.active{background:#450a0a;border-color:#ef4444;color:#fecaca}
+.half-status-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid transparent;line-height:1.2}
+.half-status-btn.ok{background:#dff2e3;color:#14532d;border-color:#86efac}
+.half-status-btn.no{background:#fef2f2;color:#991b1b;border-color:#fca5a5}
+.half-status-btn em{font-style:italic;font-weight:600}
+body.dark .half-status-btn.ok{background:#14532d;color:#dcfce7;border-color:#22c55e}
+body.dark .half-status-btn.no{background:#450a0a;color:#fecaca;border-color:#f87171}
+@keyframes jumpFlash{0%{box-shadow:0 0 0 0 rgba(239,68,68,.85)}50%{box-shadow:0 0 0 6px rgba(239,68,68,.25)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.gen-role-row.jump-target,.day.turno.jump-target{outline:2px solid #ef4444;animation:jumpFlash 1.2s ease-out 2}
+
 
 /* Compilazione Generale v28/v67: Opzione A (PC) + Vista Fissa Swipe (Mobile) */
 .gen-mobile-enter-bar,.gen-mobile-stage{display:none}
@@ -238,13 +247,17 @@ body.dark .gen-role-row.overridden{background:#3b1116;border-color:#f87171}
   body.dark .gen-m-subbar{background:#1c2430;border-bottom-color:#2d3a4b}
   .gen-m-fascia{font-size:14px;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.08em;color:#1d4ed8}
   body.dark .gen-m-fascia{color:#93c5fd}
-  .gen-m-dots{display:inline-flex;gap:5px;align-items:center}
-  .gen-m-dot{width:8px;height:8px;border-radius:999px;background:#94a3b8}
-  .gen-m-dot.on{background:#1d4ed8;width:18px}
-  body.dark .gen-m-dot.on{background:#60a5fa}
-  .gen-m-scroller{display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .gen-m-dots{display:inline-flex;gap:6px;align-items:center}
+  .gen-m-dot{width:12px;height:12px;padding:0;min-width:0;border-radius:999px;border:1px solid rgba(23,32,43,.35);background:#94a3b8;box-shadow:none;cursor:pointer;transition:width .15s ease,background .15s ease}
+  .gen-m-dot.on{background:#1d4ed8;width:24px;border-color:#1e40af}
+  body.dark .gen-m-dot{border-color:rgba(255,255,255,.35);background:#64748b}
+  body.dark .gen-m-dot.on{background:#60a5fa;border-color:#93c5fd}
+  .gen-m-scroller{display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none}
+  .gen-m-scroller.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
   .gen-m-scroller::-webkit-scrollbar{display:none}
   .gen-m-pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-align:start;padding:10px}
+  .gen-m-day-hdr{font-family:'Krona One',sans-serif;font-size:11px;letter-spacing:.03em;text-transform:uppercase;text-align:center;padding:6px 8px;margin-bottom:8px;border-radius:6px;background:linear-gradient(180deg,#e7ebf1 0%,#c7cfd9 100%);color:#17202b;border:1px solid #9aa4b2}
+  body.dark .gen-m-day-hdr{background:linear-gradient(180deg,#485a73 0%,#293547 100%);color:#f1f5f9;border-color:#5a6f8c}
   .gen-role-row{grid-template-columns:1fr;gap:6px}
   .gen-role-name{padding-top:0;justify-content:space-between}
 }
@@ -441,7 +454,7 @@ body.dark .ack-chip.proc{background:#0ea5e9;color:#fff;border-color:#0369a1}
     <span id="roleBadge" class="role-tag" style="display:none"></span>
     <button type="button" id="acctBtn" class="theme-btn" data-a="togglePwModal" style="display:none" title="Modifica la tua password">🔑 Password</button>
     <button type="button" id="themeBtn" class="theme-btn" data-a="theme" aria-pressed="false" title="Cambia tema chiaro/scuro">🌙 Scuro</button>
-    <span class="ver-tag" title="Versione file">v67</span>
+    <span class="ver-tag" title="Versione file">v72</span>
   </div>
 </header>
 <main id="app"></main>
@@ -947,6 +960,65 @@ function slotRowHtml(d,s,slot,title,filterFn,locked=false,tot={}){
   return`<div class="gen-role-row ${locked?'locked':''} ${ov?'overridden':''}"><div class="gen-role-name"><span>${dot}${title}${lockLbl}</span>${ov?`<button type="button" style="padding:1px 6px;font-size:11px" data-a="clearOv" data-v="${d}|${s}" title="Segna come letto / rimuovi pallino rosso">OK</button>`:''}</div><div class="gen-role-chips">${chips}</div><div class="gen-role-sel"><select data-genshift="${d}|${s}|${slot}" ${locked?'disabled':''} class="${cls}"><option value="">Libero</option>${opts}</select>${ov?`<small style="color:#991b1b">Override Admin Gen${ov.reason?': '+esc(ov.reason):''}</small>`:''}</div></div>`;
 }
 
+function getGeneralHalfCompleteness(h){
+  const D=days().filter(x=>halfOfDay(x.d)===h);
+  let total=0,filled=0,firstIncomplete=null;
+  for(const x of D){
+    const slotsM=[['sol','M'],['piano','M'],['cb','M']];
+    const slotsS=[['vln','S'],['sax','S'],['piano','S'],['cb','S']];
+    for(const [slot,s] of slotsM){
+      total++;
+      const v=assignedGen(x.d,s,slot);
+      if(v)filled++;
+      else if(!firstIncomplete)firstIncomplete={day:x.d,slot:s,roleSlot:slot};
+    }
+    for(const [slot,s] of slotsS){
+      total++;
+      const v=assignedGen(x.d,s,slot);
+      if(v)filled++;
+      else if(!firstIncomplete)firstIncomplete={day:x.d,slot:s,roleSlot:slot};
+    }
+  }
+  const missing=total-filled;
+  return{complete:total>0&&missing===0,total,filled,missing,firstIncomplete,firstDay:D[0]?.d||1};
+}
+function jumpToGeneralTarget(h,target){
+  genHalf=(h==='H2')?'H2':'H1';
+  const D=days().filter(x=>halfOfDay(x.d)===genHalf);
+  const d=target?.day||D[0]?.d||1;
+  genDay=d;
+  genSlot=(target?.slot==='S')?'S':'M';
+  const isMobile=window.matchMedia&&window.matchMedia('(max-width:768px)').matches;
+  if(isMobile)genMobileEntered=true;
+  render();
+  setTimeout(()=>{
+    const sc=$('#genMScroller');
+    const stageVisible=sc&&getComputedStyle(sc.closest('.gen-mobile-stage')||sc).display!=='none';
+    if(genMobileEntered&&stageVisible&&sc){
+      const pIdx=genSlot==='S'?2:1;
+      sc.dataset.paneIdx=String(pIdx);
+      sc.scrollLeft=pIdx*sc.clientWidth;
+      const pane=sc.querySelector(`.gen-m-pane[data-day="${d}"][data-slot="${genSlot}"]`);
+      if(pane){
+        const row=target?.roleSlot?pane.querySelector(`[data-genshift^="${d}|${genSlot}|${target.roleSlot}"]`)?.closest('.gen-role-row'):null;
+        const el=row||pane;
+        el.classList.add('jump-target');
+        el.scrollIntoView({behavior:'smooth',block:'center'});
+        setTimeout(()=>el.classList.remove('jump-target'),2400);
+      }
+      return;
+    }
+    const cards=[...document.querySelectorAll('.gen-desktop-days .day.turno')];
+    const targetCard=cards.find(c=>c.querySelector(`[data-genshift^="${d}|"]`));
+    if(targetCard){
+      const row=target?.roleSlot?targetCard.querySelector(`[data-genshift^="${d}|${target.slot}|${target.roleSlot}"]`)?.closest('.gen-role-row'):null;
+      const el=row||targetCard;
+      el.classList.add('jump-target');
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>el.classList.remove('jump-target'),2400);
+    }
+  },40);
+}
 function renderGeneralCompiler(){
   const isGen=(authRole==='gen_admin'||authRole==='admin_gen'),allD=days(),lastDay=allD.length||31;
   const activeHalf=(genHalf==='H2')?'H2':'H1';
@@ -959,7 +1031,13 @@ function renderGeneralCompiler(){
   if(isGen)h+=`<button type="button" class="toggle-override ${genOverrideUnlocked?'active':''}" data-a="toggleGenOverride">${genOverrideUnlocked?'🔓 Modifica Piano SBLOCCATA':'🔒 Sblocca modifica Piano'}</button>`;
   h+=pActive?.published?`${renderPubSticker(pActive,lblActive)}<button class="draft-btn" data-a="unpubGen" data-v="${activeHalf}">Riporta in bozza</button>`:`<button class="pub-btn" data-a="pubGen" data-v="${activeHalf}">Pubblica ${lblActive}</button>`;
   h+=`</div></div>`;
-  h+=`<div class="bar" style="margin:10px 0 0 0" role="tablist" aria-label="Metà mese Calendario Generale"><button type="button" data-a="setGenHalf" data-v="H1" class="${activeHalf==='H1'?'on':''}">01-15</button><button type="button" data-a="setGenHalf" data-v="H2" class="${activeHalf==='H2'?'on':''}">16-${lastDay}</button></div>`;
+  const cH1=getGeneralHalfCompleteness('H1'),cH2=getGeneralHalfCompleteness('H2');
+  const flagBtn=(h,c,labelTxt)=>{
+    const cls=c.complete?'ok':'no',ico=c.complete?'✓':'✕',txt=c.complete?'completati':'da completare';
+    const title=c.complete?`${labelTxt}: tutti i ${c.total} turni completi (vai al primo turno)`:`${labelTxt}: ${c.missing} turni mancanti su ${c.total} (vai al primo da completare)`;
+    return`<button type="button" class="half-status-btn ${cls}" data-a="jumpGenHalf" data-v="${h}" title="${esc(title)}" aria-label="${esc(title)}"><span>${ico}</span><em>${txt}</em></button>`;
+  };
+  h+=`<div class="bar" style="margin:10px 0 0 0" role="tablist" aria-label="Metà mese Calendario Generale"><button type="button" data-a="setGenHalf" data-v="H1" class="${activeHalf==='H1'?'on':''}">01-15</button>${flagBtn('H1',cH1,'01-15')}<button type="button" data-a="setGenHalf" data-v="H2" class="${activeHalf==='H2'?'on':''}">16-${lastDay}</button>${flagBtn('H2',cH2,'16-'+lastDay)}</div>`;
   if(ovList.length)h+=`<div class="warn" style="margin-top:8px"><span class="red-dot"></span><strong>${ovList.length} override attivi sul pianoforte</strong> in questo mese.</div>`;
 
   if(isHalfGenPublished(activeHalf)){
@@ -999,8 +1077,28 @@ function renderGeneralCompiler(){
     return`<div class="day turno ${x.w%6?'':'we'}"><div class="dh"><span>${giorno} <span class="dnum">${x.d}</span> ${meseLbl}</span></div><div class="due"><section><div class="gen-fascia-hd">MATINÉE</div><div class="gen-role-rows">${slotRowHtml(x.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(x.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section><section><div class="gen-fascia-hd">POM./SERA</div><div class="gen-role-rows">${slotRowHtml(x.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(x.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(x.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section></div>${warnSame.length?`<div class="warn">⚠ ${warnSame.join(' · ')}</div>`:''}</div>`;
   }).join('')+`</div>`;
 
-  const mWarn=[];const cMSol=assignedGen(curDayObj.d,'M','sol'),cMP=assignedGen(curDayObj.d,'M','piano'),cSV=assignedGen(curDayObj.d,'S','vln'),cSS=assignedGen(curDayObj.d,'S','sax'),cSP=assignedGen(curDayObj.d,'S','piano');
-  if(cMP&&cSP&&cMP===cSP)mWarn.push('Stesso pianista mattina e sera');if(cSV&&cMSol&&cSV===cMSol)mWarn.push('Stesso solista (violino) mattina e sera');if(cSS&&cMSol&&cSS===cMSol)mWarn.push('Stesso solista (sax) mattina e sera');
+  const curIdx=D.findIndex(x=>x.d===curDayObj.d);
+  const prevDayObj=D[(curIdx>0?curIdx-1:D.length-1)];
+  const nextDayObj=D[(curIdx>=0&&curIdx<D.length-1?curIdx+1:0)];
+  const prevGiorno=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][prevDayObj.w];
+  const nextGiorno=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][nextDayObj.w];
+  const dayWarn=dObj=>{
+    const w=[],mSol=assignedGen(dObj.d,'M','sol'),mP=assignedGen(dObj.d,'M','piano'),sV=assignedGen(dObj.d,'S','vln'),sS=assignedGen(dObj.d,'S','sax'),sP=assignedGen(dObj.d,'S','piano');
+    if(mP&&sP&&mP===sP)w.push('Stesso pianista mattina e sera');
+    if(sV&&mSol&&sV===mSol)w.push('Stesso solista (violino) mattina e sera');
+    if(sS&&mSol&&sS===mSol)w.push('Stesso solista (sax) mattina e sera');
+    return w;
+  };
+  const mWarn=dayWarn(curDayObj);
+  const renderPane=(dObj,slot,showDayHdr)=>{
+    const gName=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][dObj.w];
+    const w=dayWarn(dObj);
+    const rows=slot==='M'
+      ?`${slotRowHtml(dObj.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(dObj.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(dObj.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}`
+      :`${slotRowHtml(dObj.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(dObj.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(dObj.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(dObj.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}`;
+    return`<section class="gen-m-pane" data-day="${dObj.d}" data-slot="${slot}">${showDayHdr?`<div class="gen-m-day-hdr">${gName} ${dObj.d} ${meseLbl} · ${slot==='M'?'MATINÉE':'POM./SERA'}</div>`:''}<div class="gen-role-rows">${rows}</div>${w.length?`<div class="warn" style="margin-top:8px">⚠ ${w.join(' · ')}</div>`:''}</section>`;
+  };
+  const paneIdx=activeSlot==='S'?2:1;
 
   h+=`<div class="gen-mobile-stage" data-gen-mobile="${genMobileEntered?'1':'0'}">
     <div class="gen-m-topbar">
@@ -1011,17 +1109,13 @@ function renderGeneralCompiler(){
     </div>
     <div class="gen-m-subbar">
       <span class="gen-m-fascia" id="genMFascia">${activeSlot==='S'?'POM./SERA':'MATINÉE'}</span>
-      <span class="gen-m-dots"><span class="gen-m-dot ${activeSlot==='M'?'on':''}" data-dot="M"></span><span class="gen-m-dot ${activeSlot==='S'?'on':''}" data-dot="S"></span></span>
+      <span class="gen-m-dots" role="group" aria-label="Passa da Matinée a Pom./Sera"><button type="button" class="gen-m-dot ${activeSlot==='M'?'on':''}" data-dot="M" data-a="setGenSlot" data-v="M" aria-label="Matinée" title="Matinée"></button><button type="button" class="gen-m-dot ${activeSlot==='S'?'on':''}" data-dot="S" data-a="setGenSlot" data-v="S" aria-label="Pom./Sera" title="Pom./Sera"></button></span>
     </div>
-    <div class="gen-m-scroller" id="genMScroller">
-      <section class="gen-m-pane">
-        <div class="gen-role-rows">${slotRowHtml(curDayObj.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(curDayObj.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(curDayObj.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}</div>
-        ${mWarn.length?`<div class="warn" style="margin-top:8px">⚠ ${mWarn.join(' · ')}</div>`:''}
-      </section>
-      <section class="gen-m-pane">
-        <div class="gen-role-rows">${slotRowHtml(curDayObj.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(curDayObj.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(curDayObj.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(curDayObj.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}</div>
-        ${mWarn.length?`<div class="warn" style="margin-top:8px">⚠ ${mWarn.join(' · ')}</div>`:''}
-      </section>
+    <div class="gen-m-scroller" id="genMScroller" data-pane-idx="${paneIdx}">
+      ${renderPane(prevDayObj,'S',true)}
+      ${renderPane(curDayObj,'M',false)}
+      ${renderPane(curDayObj,'S',false)}
+      ${renderPane(nextDayObj,'M',true)}
     </div>
   </div>`;
   return h;
@@ -1165,7 +1259,7 @@ function render(){
   const m=$('.mx'),x=m?.scrollLeft,y=m?.scrollTop;app.innerHTML=h;if(m&&$('.mx')){$('.mx').scrollLeft=x;$('.mx').scrollTop=y}
   const activeGenMob=(tab==='gen_turni')&&genMobileEntered;
   document.body.classList.toggle('gen-mobile-active',activeGenMob);
-  const sc=$('#genMScroller');if(sc){sc.scrollLeft=(genSlot==='S')?sc.clientWidth:0}
+  const sc=$('#genMScroller');if(sc){const pIdx=parseInt(sc.dataset.paneIdx||'1',10);sc.scrollLeft=pIdx*sc.clientWidth}
   positionCovPop();
 }
 
@@ -1252,10 +1346,12 @@ const actions={
   saveHours:()=>{const mStart=$('#hMS').value,mEnd=$('#hME').value,sStart=$('#hSS').value,sEnd=$('#hSE').value;if(toMin(mEnd)<=toMin(mStart)||toMin(sEnd)<=toMin(sStart))return toast('Orari non validi');put('cfg:hours',{mStart,mEnd,sStart,sEnd});toast('Orari salvati');render()},
   pickGen:v=>{const[d,s,slot,p]=v.split('|');if(slot==='piano'){const prevP=assigned(+d,s),next=prevP===p?'':p;put(sk(d,s),{p:next});if((authRole==='gen_admin'||authRole==='admin_gen')&&prevP!==next){put(ovk(d,s),{active:true,byAdminGen:true,at:new Date().toISOString(),prevPiano:prevP,newPiano:next});put(`l:${Date.now()}:ov:${d}${s}`,{m:`${new Date().toLocaleString('it-IT')}: admin_gen, OVERRIDE Piano ${d}/${month} ${s==='M'?'Matinée':'Pom./Sera'}`});toast('Override registrato (pallino rosso per Admin Pianisti)')}}else{const cur=assignedGen(+d,s,slot),next=cur===p?'':p;put(gsk(d,s,slot),{p:next})}render()},
   setGenHalf:h=>{genHalf=(h==='H2')?'H2':'H1';const D=days().filter(x=>halfOfDay(x.d)===genHalf);genDay=D[0]?.d||1;genSlot='M';render()},
+  jumpGenHalf:h=>{const hh=(h==='H2')?'H2':'H1',c=getGeneralHalfCompleteness(hh);jumpToGeneralTarget(hh,c.complete?{day:c.firstDay,slot:'M'}:c.firstIncomplete)},
   enterGenMobile:()=>{genSlot='M';genMobileEntered=true;render()},
+  setGenSlot:sl=>{genSlot=(sl==='S')?'S':'M';const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot));const sc=$('#genMScroller');if(sc){const pIdx=genSlot==='S'?2:1;sc.dataset.paneIdx=String(pIdx);sc.scrollTo({left:pIdx*sc.clientWidth,behavior:'smooth'})}},
   exitGenMobile:()=>{genMobileEntered=false;render()},
-  genDayPrev:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>0?D[idx-1].d:D[D.length-1].d;render()},
-  genDayNext:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>=0&&idx<D.length-1?D[idx+1].d:D[0].d;render()},
+  genDayPrev:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>0?D[idx-1].d:D[D.length-1].d;genSlot='S';render()},
+  genDayNext:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>=0&&idx<D.length-1?D[idx+1].d:D[0].d;genSlot='M';render()},
   pick:v=>{const[d,t,p]=v.split('|'),cur=assigned(+d,t),next=cur==p?'':p;put(sk(d,t),{p:next});if(cur!==next)markShiftModifiedAfterPublish(+d,t);render()},
   orig:()=>{orig=!orig;render()},
   cy:v=>{const[p,d,t]=v.split('|'),o=av(p,+d,t).v;setAv(p,+d,t,o==''?'1':o=='1'?'0':'');render()},
@@ -1289,13 +1385,103 @@ document.addEventListener('change',e=>{
   else return;
   render();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='login_pw'||e.target.id==='login_user')){e.preventDefault();actions.loginUser()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&(e.target.id==='login_pw'||e.target.id==='login_user')){e.preventDefault();actions.loginUser();return}
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const modal=$('#modal'),pwModal=$('#pwModal');
+  if((modal&&getComputedStyle(modal).display!=='none')||(pwModal&&getComputedStyle(pwModal).display!=='none'))return;
+  const t=e.target;
+  if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;
+  const sc=$('#genMScroller');
+  const stageVisible=sc&&getComputedStyle(sc.closest('.gen-mobile-stage')||sc).display!=='none';
+  if(tab==='gen_turni'&&genMobileEntered&&stageVisible&&sc){
+    e.preventDefault();
+    const w=sc.clientWidth||1;
+    let idx=Math.max(0,Math.min(3,Math.round(sc.scrollLeft/w)));
+    idx=e.key==='ArrowRight'?idx+1:idx-1;
+    const D=days().filter(x=>halfOfDay(x.d)===genHalf),curIdx=D.findIndex(x=>x.d===genDay);
+    if(idx<=0){genDay=D[(curIdx>0?curIdx-1:D.length-1)].d;genSlot='S';render();return}
+    if(idx>=3){genDay=D[(curIdx>=0&&curIdx<D.length-1?curIdx+1:0)].d;genSlot='M';render();return}
+    genSlot=(idx===2)?'S':'M';
+    const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';
+    document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot));
+    sc.dataset.paneIdx=String(idx);
+    sc.scrollTo({left:idx*w,behavior:'smooth'});
+    return;
+  }
+  const mx=document.querySelector('.mx, .gen-exp-wrap, .sum-wrap');
+  if(mx&&mx.scrollWidth>mx.clientWidth+4){
+    e.preventDefault();
+    const step=Math.max(180,Math.round(mx.clientWidth*0.5));
+    mx.scrollBy({left:e.key==='ArrowRight'?step:-step,behavior:'smooth'});
+  }
+});
 onbeforeunload=e=>{if(Object.keys(queue).length)e.preventDefault()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)save()});
 window.addEventListener('scroll',positionCovPop,{passive:true});
 window.addEventListener('resize',positionCovPop,{passive:true});
-document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('mx'))positionCovPop();if(e.target&&e.target.id==='genMScroller'){const sc=e.target,nextSlot=(sc.scrollLeft>sc.clientWidth*0.5)?'S':'M';if(nextSlot!==genSlot){genSlot=nextSlot;const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot))}}},{capture:true,passive:true});
-setInterval(async()=>{if(document.hidden||busy)return;if(Object.keys(queue).length){save();return}try{await load();const e=document.activeElement;if(!e||!/INPUT|SELECT|TEXTAREA/.test(e.tagName))render()}catch{}},10000);
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('mx'))positionCovPop();if(e.target&&e.target.id==='genMScroller'){
+    const sc=e.target,w=sc.clientWidth||1,idx=Math.round(sc.scrollLeft/w);
+    const slotMap={0:'S',1:'M',2:'S',3:'M'};
+    const nextSlot=slotMap[idx]||genSlot;
+    if(nextSlot!==genSlot){
+      genSlot=nextSlot;
+      const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';
+      document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot));
+    }
+  }},{capture:true,passive:true});
+(()=>{
+  let drag=null,suppressClick=false;
+  document.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    const sc=e.target.closest?.('#genMScroller');if(!sc)return;
+    if(e.target.closest?.('button,select,input,textarea,a,label'))return;
+    drag={sc,startX:e.clientX,startY:e.clientY,startScroll:sc.scrollLeft,moved:false};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+    if(!drag.moved&&(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))){drag.moved=true;drag.sc.classList.add('dragging')}
+    if(drag.moved){drag.sc.scrollLeft=drag.startScroll-dx}
+  });
+  const endDrag=()=>{
+    if(!drag)return;
+    const{sc,moved}=drag;drag=null;
+    if(moved){
+      sc.classList.remove('dragging');suppressClick=true;
+      const w=sc.clientWidth||1,idx=Math.max(0,Math.min(3,Math.round(sc.scrollLeft/w)));
+      const D=days().filter(x=>halfOfDay(x.d)===genHalf),curIdx=D.findIndex(x=>x.d===genDay);
+      if(idx===0){genDay=D[(curIdx>0?curIdx-1:D.length-1)].d;genSlot='S';render();}
+      else if(idx===3){genDay=D[(curIdx>=0&&curIdx<D.length-1?curIdx+1:0)].d;genSlot='M';render();}
+      else{
+        genSlot=(idx===2)?'S':'M';
+        const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';
+        document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot));
+        sc.scrollTo({left:idx*w,behavior:'smooth'});
+      }
+      setTimeout(()=>{suppressClick=false},80);
+    }
+  };
+  document.addEventListener('pointerup',endDrag);
+  document.addEventListener('pointercancel',endDrag);
+  document.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation()}},true);
+})();
+(()=>{
+  let snapTimer=null;
+  document.addEventListener('scroll',e=>{
+    if(!e.target||e.target.id!=='genMScroller')return;
+    const sc=e.target;if(sc.classList.contains('dragging'))return;
+    clearTimeout(snapTimer);
+    snapTimer=setTimeout(()=>{
+      const w=sc.clientWidth||1,idx=Math.max(0,Math.min(3,Math.round(sc.scrollLeft/w)));
+      const D=days().filter(x=>halfOfDay(x.d)===genHalf),curIdx=D.findIndex(x=>x.d===genDay);
+      if(idx===0){genDay=D[(curIdx>0?curIdx-1:D.length-1)].d;genSlot='S';render();}
+      else if(idx===3){genDay=D[(curIdx>=0&&curIdx<D.length-1?curIdx+1:0)].d;genSlot='M';render();}
+    },140);
+  },{capture:true,passive:true});
+})();
+setInterval(async()=> {if(document.hidden||busy)return;if(Object.keys(queue).length){save();return}try{await load();const e=document.activeElement;if(!e||!/INPUT|SELECT|TEXTAREA/.test(e.tagName))render()}catch{}},10000);
 applyTheme(getTheme());render();save();
 </script>
 </body>
