@@ -208,8 +208,10 @@ body.dark .notify-msg{background:#0d1218;border-color:#2a3748;color:#e2e8f0}
 body.dark .toggle-override{background:#1e293b;border-color:#475569;color:#e2e8f0}
 body.dark .toggle-override.active{background:#450a0a;border-color:#ef4444;color:#fecaca}
 
-/* Compilazione Generale v28: Opzione A (PC) + Singola Giornata (Mobile) */
-.gen-mobile-nav{display:none}
+/* Compilazione Generale v28/v67: Opzione A (PC) + Vista Fissa Swipe (Mobile) */
+.gen-mobile-enter-bar,.gen-mobile-stage{display:none}
+.gen-fascia-hd{font-size:14px;font-weight:700;font-style:italic;text-transform:uppercase;text-align:center;letter-spacing:.06em;margin-bottom:8px;color:#1d4ed8}
+body.dark .gen-fascia-hd{color:#93c5fd}
 .gen-role-rows{display:grid;gap:8px}
 .gen-role-row{display:grid;grid-template-columns:110px 1fr 190px;gap:8px;align-items:start;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:rgba(255,255,255,.65)}
 .gen-role-row.locked{background:#f1f5f9;border-style:dashed}
@@ -224,11 +226,25 @@ body.dark .gen-role-row.locked{background:#111827;border-color:#475569}
 body.dark .gen-role-row.overridden{background:#3b1116;border-color:#f87171}
 
 @media(max-width:768px){
-  .gen-mobile-nav{display:flex;position:sticky;top:0;z-index:12;align-items:center;justify-content:space-between;gap:8px;padding:8px;margin-bottom:10px;border-radius:8px;background:#17202b;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-  .gen-mobile-nav button{padding:7px 12px;font-weight:700}
-  .gen-mobile-nav select{flex:1;min-width:0;font-weight:700;text-align:center}
-  .gen-day-card{display:none}
-  .gen-day-card.active-day{display:block}
+  .gen-mobile-enter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .gen-desktop-days{display:none}
+  body.gen-mobile-active header,body.gen-mobile-active main>.bar{display:none!important}
+  body.gen-mobile-active .gen-mobile-stage{display:flex;flex-direction:column;position:fixed;inset:0;z-index:18;background:#f3f5f7;overflow:hidden}
+  body.dark.gen-mobile-active .gen-mobile-stage{background:#0f141a}
+  .gen-m-topbar{display:grid;grid-template-columns:44px 1fr 44px 40px;align-items:center;gap:6px;padding:8px 10px;background:#17202b;color:#fff;border-bottom:1px solid #2d3a4b;flex-shrink:0}
+  .gen-m-title{font-family:'Krona One',sans-serif;font-size:11px;letter-spacing:.02em;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gen-m-topbar button{padding:6px 0;font-weight:700;text-align:center}
+  .gen-m-subbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 10px;background:#e2e8f0;border-bottom:1px solid #cbd5e1;flex-shrink:0}
+  body.dark .gen-m-subbar{background:#1c2430;border-bottom-color:#2d3a4b}
+  .gen-m-fascia{font-size:14px;font-weight:700;font-style:italic;text-transform:uppercase;letter-spacing:.08em;color:#1d4ed8}
+  body.dark .gen-m-fascia{color:#93c5fd}
+  .gen-m-dots{display:inline-flex;gap:5px;align-items:center}
+  .gen-m-dot{width:8px;height:8px;border-radius:999px;background:#94a3b8}
+  .gen-m-dot.on{background:#1d4ed8;width:18px}
+  body.dark .gen-m-dot.on{background:#60a5fa}
+  .gen-m-scroller{display:flex;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .gen-m-scroller::-webkit-scrollbar{display:none}
+  .gen-m-pane{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-align:start;padding:10px}
   .gen-role-row{grid-template-columns:1fr;gap:6px}
   .gen-role-name{padding-top:0;justify-content:space-between}
 }
@@ -425,7 +441,7 @@ body.dark .ack-chip.proc{background:#0ea5e9;color:#fff;border-color:#0369a1}
     <span id="roleBadge" class="role-tag" style="display:none"></span>
     <button type="button" id="acctBtn" class="theme-btn" data-a="togglePwModal" style="display:none" title="Modifica la tua password">🔑 Password</button>
     <button type="button" id="themeBtn" class="theme-btn" data-a="theme" aria-pressed="false" title="Cambia tema chiaro/scuro">🌙 Scuro</button>
-    <span class="ver-tag" title="Versione file">v66</span>
+    <span class="ver-tag" title="Versione file">v67</span>
   </div>
 </header>
 <main id="app"></main>
@@ -505,7 +521,7 @@ let sessionMusicianId=sessionStorage.getItem('accMusId')||'';
 let showLoginPw=false,pwModalOpen=false;
 let tab=(authRole==='gen_admin'||authRole==='admin_gen')?'gen_turni':(authRole==='musician'?'vista':'disp');
 let ptab='disp',who='',part='0',pPart='auto',sumViewMode='all',autoSummaryDone=false,calCfgOpen=false,timer,busy,loaded;
-let roleFilter='all',notifyPanelHalf='',mailCfgOpen=false,mailTestMode='all',genOverrideUnlocked=false,genDay=1,genHalf='H1';
+let roleFilter='all',notifyPanelHalf='',mailCfgOpen=false,mailTestMode='all',genOverrideUnlocked=false,genDay=1,genHalf='H1',genMobileEntered=false,genSlot='M';
 let covHighlight=null,covMarkedSlots=new Set(),orig=false,base;
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)};
@@ -968,14 +984,46 @@ function renderGeneralCompiler(){
   }
   h+=`</div>`;
 
-  h+=`<div class="gen-mobile-nav"><button type="button" data-a="genDayPrev" aria-label="Giorno precedente">◀</button><select id="genDaySel">${D.map(x=>`<option value="${x.d}" ${x.d===genDay?'selected':''}>${dname(x)}</option>`).join('')}</select><button type="button" data-a="genDayNext" aria-label="Giorno successivo">▶</button></div>`;
-  h+=D.map(x=>{
-    const mese=new Date(month+'-01T12:00').toLocaleDateString('it-IT',{month:'long'}).toUpperCase(),giorno=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][x.w];
+  const meseLbl=new Date(month+'-01T12:00').toLocaleDateString('it-IT',{month:'long'}).toUpperCase();
+  const curDayObj=D.find(x=>x.d===genDay)||D[0]||{d:1,w:0};
+  const curGiorno=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][curDayObj.w];
+  const lockPiano=isGen&&!genOverrideUnlocked;
+  const activeSlot=(genSlot==='S')?'S':'M';
+
+  h+=`<div class="gen-mobile-enter-bar"><select id="genDaySel">${D.map(x=>`<option value="${x.d}" ${x.d===genDay?'selected':''}>${dname(x)}</option>`).join('')}</select><button type="button" class="on" data-a="enterGenMobile">Apri ${activeHalf==='H1'?'01-15':'16-'+lastDay} ▸</button></div>`;
+
+  h+=`<div class="gen-desktop-days">`+D.map(x=>{
+    const giorno=['DOMENICA','LUNEDÌ','MARTEDÌ','MERCOLEDÌ','GIOVEDÌ','VENERDÌ','SABATO'][x.w];
     const mSol=assignedGen(x.d,'M','sol'),mP=assignedGen(x.d,'M','piano'),mCb=assignedGen(x.d,'M','cb'),sV=assignedGen(x.d,'S','vln'),sS=assignedGen(x.d,'S','sax'),sP=assignedGen(x.d,'S','piano'),sCb=assignedGen(x.d,'S','cb');
     const warnSame=[];if(mP&&sP&&mP===sP)warnSame.push('Stesso pianista mattina e sera');if(sV&&mSol&&sV===mSol)warnSame.push('Stesso solista (violino) mattina e sera');if(sS&&mSol&&sS===mSol)warnSame.push('Stesso solista (sax) mattina e sera');
-    const lockPiano=isGen&&!genOverrideUnlocked;
-    return`<div class="day turno gen-day-card ${x.d===genDay?'active-day':''} ${x.w%6?'':'we'}"><div class="dh"><span>${giorno} <span class="dnum">${x.d}</span> ${mese}</span></div><div class="due"><section><div class="lr-hd" style="margin-bottom:6px">Matinée</div><div class="gen-role-rows">${slotRowHtml(x.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(x.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section><section><div class="lr-hd" style="margin-bottom:6px">Pom./Sera</div><div class="gen-role-rows">${slotRowHtml(x.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(x.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(x.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section></div>${warnSame.length?`<div class="warn">⚠ ${warnSame.join(' · ')}</div>`:''}</div>`;
-  }).join('');
+    return`<div class="day turno ${x.w%6?'':'we'}"><div class="dh"><span>${giorno} <span class="dnum">${x.d}</span> ${meseLbl}</span></div><div class="due"><section><div class="gen-fascia-hd">MATINÉE</div><div class="gen-role-rows">${slotRowHtml(x.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(x.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section><section><div class="gen-fascia-hd">POM./SERA</div><div class="gen-role-rows">${slotRowHtml(x.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(x.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(x.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(x.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}</div></section></div>${warnSame.length?`<div class="warn">⚠ ${warnSame.join(' · ')}</div>`:''}</div>`;
+  }).join('')+`</div>`;
+
+  const mWarn=[];const cMSol=assignedGen(curDayObj.d,'M','sol'),cMP=assignedGen(curDayObj.d,'M','piano'),cSV=assignedGen(curDayObj.d,'S','vln'),cSS=assignedGen(curDayObj.d,'S','sax'),cSP=assignedGen(curDayObj.d,'S','piano');
+  if(cMP&&cSP&&cMP===cSP)mWarn.push('Stesso pianista mattina e sera');if(cSV&&cMSol&&cSV===cMSol)mWarn.push('Stesso solista (violino) mattina e sera');if(cSS&&cMSol&&cSS===cMSol)mWarn.push('Stesso solista (sax) mattina e sera');
+
+  h+=`<div class="gen-mobile-stage" data-gen-mobile="${genMobileEntered?'1':'0'}">
+    <div class="gen-m-topbar">
+      <button type="button" data-a="genDayPrev" aria-label="Giorno precedente">◀</button>
+      <div class="gen-m-title">${curGiorno} ${curDayObj.d} ${meseLbl}</div>
+      <button type="button" data-a="genDayNext" aria-label="Giorno successivo">▶</button>
+      <button type="button" data-a="exitGenMobile" aria-label="Torna a metà mese">↩</button>
+    </div>
+    <div class="gen-m-subbar">
+      <span class="gen-m-fascia" id="genMFascia">${activeSlot==='S'?'POM./SERA':'MATINÉE'}</span>
+      <span class="gen-m-dots"><span class="gen-m-dot ${activeSlot==='M'?'on':''}" data-dot="M"></span><span class="gen-m-dot ${activeSlot==='S'?'on':''}" data-dot="S"></span></span>
+    </div>
+    <div class="gen-m-scroller" id="genMScroller">
+      <section class="gen-m-pane">
+        <div class="gen-role-rows">${slotRowHtml(curDayObj.d,'M','sol','Solista (Vln/Sax)',p=>SOLOIST_ROLES.includes(p.role),false,tot)}${slotRowHtml(curDayObj.d,'M','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(curDayObj.d,'M','cb','C. basso',p=>p.role==='bass',false,tot)}</div>
+        ${mWarn.length?`<div class="warn" style="margin-top:8px">⚠ ${mWarn.join(' · ')}</div>`:''}
+      </section>
+      <section class="gen-m-pane">
+        <div class="gen-role-rows">${slotRowHtml(curDayObj.d,'S','vln','Violino',p=>p.role==='violin',false,tot)}${slotRowHtml(curDayObj.d,'S','sax','Sax',p=>p.role==='sax',false,tot)}${slotRowHtml(curDayObj.d,'S','piano','Piano',p=>p.role==='piano',lockPiano,tot)}${slotRowHtml(curDayObj.d,'S','cb','C. basso',p=>p.role==='bass',false,tot)}</div>
+        ${mWarn.length?`<div class="warn" style="margin-top:8px">⚠ ${mWarn.join(' · ')}</div>`:''}
+      </section>
+    </div>
+  </div>`;
   return h;
 }
 
@@ -1114,7 +1162,11 @@ function render(){
     }
   }
   if(tab==='log')h+=`<div class="box">${Object.keys(all()).filter(k=>k[0]=='l').sort().reverse().slice(0,120).map(k=>`<p style="margin:4px 0">${esc(all()[k].m)}</p>`).join('')||'Nessuna modifica registrata.'}</div>`;
-  const m=$('.mx'),x=m?.scrollLeft,y=m?.scrollTop;app.innerHTML=h;if(m&&$('.mx')){$('.mx').scrollLeft=x;$('.mx').scrollTop=y}positionCovPop();
+  const m=$('.mx'),x=m?.scrollLeft,y=m?.scrollTop;app.innerHTML=h;if(m&&$('.mx')){$('.mx').scrollLeft=x;$('.mx').scrollTop=y}
+  const activeGenMob=(tab==='gen_turni')&&genMobileEntered;
+  document.body.classList.toggle('gen-mobile-active',activeGenMob);
+  const sc=$('#genMScroller');if(sc){sc.scrollLeft=(genSlot==='S')?sc.clientWidth:0}
+  positionCovPop();
 }
 
 function positionCovPop(){
@@ -1199,13 +1251,15 @@ const actions={
   resetCalText:id=>{localStorage.removeItem(calTextKey(id));toast('Ripristinato');render()},
   saveHours:()=>{const mStart=$('#hMS').value,mEnd=$('#hME').value,sStart=$('#hSS').value,sEnd=$('#hSE').value;if(toMin(mEnd)<=toMin(mStart)||toMin(sEnd)<=toMin(sStart))return toast('Orari non validi');put('cfg:hours',{mStart,mEnd,sStart,sEnd});toast('Orari salvati');render()},
   pickGen:v=>{const[d,s,slot,p]=v.split('|');if(slot==='piano'){const prevP=assigned(+d,s),next=prevP===p?'':p;put(sk(d,s),{p:next});if((authRole==='gen_admin'||authRole==='admin_gen')&&prevP!==next){put(ovk(d,s),{active:true,byAdminGen:true,at:new Date().toISOString(),prevPiano:prevP,newPiano:next});put(`l:${Date.now()}:ov:${d}${s}`,{m:`${new Date().toLocaleString('it-IT')}: admin_gen, OVERRIDE Piano ${d}/${month} ${s==='M'?'Matinée':'Pom./Sera'}`});toast('Override registrato (pallino rosso per Admin Pianisti)')}}else{const cur=assignedGen(+d,s,slot),next=cur===p?'':p;put(gsk(d,s,slot),{p:next})}render()},
-  setGenHalf:h=>{genHalf=(h==='H2')?'H2':'H1';const D=days().filter(x=>halfOfDay(x.d)===genHalf);genDay=D[0]?.d||1;render()},
+  setGenHalf:h=>{genHalf=(h==='H2')?'H2':'H1';const D=days().filter(x=>halfOfDay(x.d)===genHalf);genDay=D[0]?.d||1;genSlot='M';render()},
+  enterGenMobile:()=>{genSlot='M';genMobileEntered=true;render()},
+  exitGenMobile:()=>{genMobileEntered=false;render()},
   genDayPrev:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>0?D[idx-1].d:D[D.length-1].d;render()},
   genDayNext:()=>{const D=days().filter(x=>halfOfDay(x.d)===genHalf),idx=D.findIndex(x=>x.d===genDay);genDay=idx>=0&&idx<D.length-1?D[idx+1].d:D[0].d;render()},
   pick:v=>{const[d,t,p]=v.split('|'),cur=assigned(+d,t),next=cur==p?'':p;put(sk(d,t),{p:next});if(cur!==next)markShiftModifiedAfterPublish(+d,t);render()},
   orig:()=>{orig=!orig;render()},
   cy:v=>{const[p,d,t]=v.split('|'),o=av(p,+d,t).v;setAv(p,+d,t,o==''?'1':o=='1'?'0':'');render()},
-  prev:()=>shift(-1),next:()=>shift(1),tab:v=>{tab=v;render()},ptab:v=>{ptab=v;calCfgOpen=false;render()},sumMode:v=>{sumViewMode=v;render()},
+  prev:()=>shift(-1),next:()=>shift(1),tab:v=>{tab=v;if(v!=='gen_turni')genMobileEntered=false;render()},ptab:v=>{ptab=v;calCfgOpen=false;render()},sumMode:v=>{sumViewMode=v;render()},
   ics:v=>{const[id,pf]=String(v).split('|'),me=musicians().find(p=>p.id==id);if(me)downloadIcs(id,me,pf||'0')},
   all:v=>ask(`Applicare "${label(v)}" a tutti i turni del mese?`,()=>{days().forEach(x=>['M','S'].forEach(s=>setAv(token||who,x.d,s,v)));render()}),
   add:()=>{const n=$('#newf').value.trim(),c=$('#news').value.trim(),role=$('#newr').value,email=$('#newe').value.trim(),phone=$('#newt').value.trim();if(!n||!c)return toast('Scrivi nome e cognome');const id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');put('p:'+id,{n,c,role,email,phone});render()},
@@ -1219,7 +1273,7 @@ const actions={
   jpgGen:()=>{const a=document.createElement('a');a.href=drawGeneral({partValue:part});a.download=`turni-generale-${month}-${part}.jpg`;a.click()},
   pdfGen:()=>{const p=$('#print');p.classList.toggle('print-half',part!=='0');p.innerHTML=`<img src="${drawGeneral({partValue:part})}">`;$('#print img').decode().then(()=>{print();p.classList.remove('print-half')})}
 };
-function shift(n){const[y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n));month=d.toISOString().slice(0,7);pPart='auto';genHalf='H1';genDay=1;covHighlight=null;covMarkedSlots.clear();render()}
+function shift(n){const[y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n));month=d.toISOString().slice(0,7);pPart='auto';genHalf='H1';genDay=1;genSlot='M';genMobileEntered=false;covHighlight=null;covMarkedSlots.clear();render()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(covHighlight){covHighlight=null;render()}return}const a=b.dataset.a;let cleared=false;if(a!=='covInfo'&&covHighlight){covHighlight=null;cleared=true}actions[a](b.dataset.v);if(cleared&&a==='cy')render()});
 document.addEventListener('change',e=>{
   const t=e.target;t.blur();
@@ -1240,7 +1294,7 @@ onbeforeunload=e=>{if(Object.keys(queue).length)e.preventDefault()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)save()});
 window.addEventListener('scroll',positionCovPop,{passive:true});
 window.addEventListener('resize',positionCovPop,{passive:true});
-document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('mx'))positionCovPop()},{capture:true,passive:true});
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('mx'))positionCovPop();if(e.target&&e.target.id==='genMScroller'){const sc=e.target,nextSlot=(sc.scrollLeft>sc.clientWidth*0.5)?'S':'M';if(nextSlot!==genSlot){genSlot=nextSlot;const lbl=$('#genMFascia');if(lbl)lbl.textContent=genSlot==='S'?'POM./SERA':'MATINÉE';document.querySelectorAll('.gen-m-dot').forEach(d=>d.classList.toggle('on',d.dataset.dot===genSlot))}}},{capture:true,passive:true});
 setInterval(async()=>{if(document.hidden||busy)return;if(Object.keys(queue).length){save();return}try{await load();const e=document.activeElement;if(!e||!/INPUT|SELECT|TEXTAREA/.test(e.tagName))render()}catch{}},10000);
 applyTheme(getTheme());render();save();
 </script>
